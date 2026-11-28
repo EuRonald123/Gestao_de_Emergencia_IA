@@ -15,7 +15,7 @@ def main():
     metricas = MetricasSimulacao()
 
     #cria a janela pygame para a visualizacao
-    visualizacao = Visualizacao(ambiente=ambiente, metricas=metricas)
+    visualizacao = Visualizacao(ambiente=ambiente)
     visualizacao.iniciar()
 
     # ... (rest of setup)
@@ -124,10 +124,10 @@ def main():
                 if not visualizacao.atualizar(ambiente, drones=drones, bombeiros=bombeiros, socorrista_seq=socorrista_seq, socorrista_otm=socorrista_otm):
                     return
                 visualizacao.clock.tick(60)
+                live.update(metricas.gerar_dashboard(bdi.historico_mensagens))
 
             metricas.registrar_tempo(segundos=1)
             passos += 1
-            live.update(metricas.gerar_dashboard(bdi.historico_mensagens))
 
 
 if __name__ == "__main__":
