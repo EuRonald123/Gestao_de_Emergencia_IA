@@ -18,6 +18,8 @@ def main():
     visualizacao = Visualizacao(ambiente=ambiente)
     visualizacao.iniciar()
 
+    # ... (rest of setup)
+
     #Auxiliar para pegar posiçoes
     meio = ambiente.grid_size // 2
     final = ambiente.grid_size - 1
@@ -116,9 +118,9 @@ def main():
                 metricas.registrar_passo(MetricasSimulacao.AGENTE_OTIMIZADOR)
 
 
-            # interface att
+            # Atualiza a interface graficamente de forma contínua durante 1 segundo
             tempo_inicio = time()
-            while time() - tempo_inicio < 1.0:
+            while time() - tempo_inicio < 0.1: # Reduzi para 0.1 para atualizar o dashboard mais rápido
                 if not visualizacao.atualizar(ambiente, drones=drones, bombeiros=bombeiros, socorrista_seq=socorrista_seq, socorrista_otm=socorrista_otm):
                     return
                 visualizacao.clock.tick(60)
@@ -126,7 +128,6 @@ def main():
 
             metricas.registrar_tempo(segundos=1)
             passos += 1
-            
 
 
 if __name__ == "__main__":
